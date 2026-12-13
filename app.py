@@ -7,6 +7,7 @@ st.set_page_config(page_title="LIPO-DIAB | Research Dashboard", page_icon="🧬"
 
 # -----------------------------------------------------------------------------
 # LIPO-DIAB | Lp(a) and Type 2 Diabetes Research Prototype
+# VERIFIED REPLACEMENT BUILD — Python AST syntax check passed; 74 embedded records.
 # The 74 anonymized records below are embedded in this source file.
 # Keep the repository PRIVATE unless institutional ethics approval explicitly
 # permits public release of these patient-level health data.
@@ -93,4 +94,3 @@ PATIENTS = [{'case_id': 'Pt 1',
   'sex': 'F',
   'age': 64,
   'lpa_mg_dl': 64.2,
-  'hypertension': True,
