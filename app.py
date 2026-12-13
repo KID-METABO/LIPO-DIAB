@@ -1635,43 +1635,312 @@ elif page == "Register New Case":
         st.dataframe(newdf,use_container_width=True,hide_index=True)
         st.download_button("Download new cases backup (JSON)",newdf.to_json(orient="records",indent=2).encode("utf-8"),"lipo_diab_new_cases_backup.json","application/json")
 
+
 elif page == "About & Methods":
-    st.markdown('<div class="hero"><div class="eyebrow">STUDY DESIGN & PROTOCOL</div><h1>About the Research</h1><p>Study rationale, methods, proposed algorithm and limitations.</p></div>',unsafe_allow_html=True)
+
     st.markdown("""
-### Research title
-**Lipoprotein(a) in Patients with Type 2 Diabetes Mellitus: A Retrospective Study of Its Levels and Association with Cardiovascular Comorbidities**
+    <div class="hero">
+        <div class="eyebrow">RESEARCH PROFILE & SCIENTIFIC METHODOLOGY</div>
+        <h1>About LIPO-DIAB</h1>
+        <p>A retrospective clinical research project investigating Lipoprotein(a),
+        Type 2 Diabetes Mellitus and cardiovascular comorbidities.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-### Research question
-How are Lp(a) concentrations distributed in patients with and without T2D, and how do recorded cardiovascular complications differ across Lp(a) categories in this hospitalized cohort?
+    st.markdown("""
+## 1. Research title
 
-### Aim
-To describe Lp(a) levels in the cohort, compare patients with and without T2D, and explore the relationship between Lp(a) categories, diabetes and recorded cardiovascular complications.
+**Lipoprotein(a) in Patients with Type 2 Diabetes Mellitus:
+A Retrospective Study of Its Levels and Association with Cardiovascular Comorbidities**
 
-### Research contribution
-The investigator-proposed **LIPO-DIAB Dual-Marker Cardiovascular Flag (LD-CVF)** is an explainable rule-based framework combining T2D status and Lp(a) categories. It creates a transparent marker-priority output and connects it to descriptive subgroup comparisons in the dataset. The algorithm is a hypothesis-generating prototype, not a validated prognostic model.
+## 2. Background and rationale
 
-### Dataset and variables
-- 74 patients have both a recorded Lp(a) measurement and clinical information.
-- 19 patients have recorded type 2 diabetes; the remaining 55 do not.
-- The sample is a hospitalized cardiology, nephrology and neurology cohort, not a population-screening or diabetes-centre cohort.
-- Variables embedded: age, sex, Lp(a), hypertension, T2D, CKD, advanced CKD, CAD, stroke/TIA, heart failure and cancer.
+Lipoprotein(a) [Lp(a)] is an LDL-like lipoprotein particle containing apolipoprotein(a). Elevated Lp(a) is recognized as an important, largely genetically determined cardiovascular risk-associated factor.
 
-### Methods
-Retrospective cross-sectional analysis. Lp(a) is categorized as <30 mg/dL, 30–50 mg/dL and >50 mg/dL using the thresholds specified in the source study. We use descriptive statistics, medians, proportions and exploratory comparisons. The algorithm applies prespecified transparent rules; it does not fit machine-learning coefficients to this small sample.
+Type 2 Diabetes Mellitus (T2D) is associated with an increased burden of cardiovascular and renal complications. The coexistence of diabetes, elevated Lp(a), hypertension and other comorbidities may identify clinically important patterns in hospitalized patients.
 
-### Why the algorithm is not called a validated prediction model
-A cross-sectional dataset records existing diagnoses at one point in time. It does not establish when complications developed relative to Lp(a) measurement or diabetes. The diabetic subgroup (n=19) is too small to develop and validate a reliable future-event prediction model. No individual probability, sensitivity, specificity, AUC or calibration claim is made.
+However, the relationship between Lp(a) concentrations, diabetes status and recorded cardiovascular comorbidities requires further investigation in different clinical populations.
 
-### Limitations
-- Small sample, particularly the 19-person T2D subgroup.
-- Hospital-based selection limits generalizability.
-- Cross-sectional design cannot establish causality or predict incident events.
-- HbA1c, BMI, waist circumference, smoking, lipid values and kidney measurements are not consistently available.
-- Potential confounding, including age and comorbidity burden, cannot be robustly adjusted in this dataset.
+**LIPO-DIAB** was developed as a research platform to organize patient-level clinical information, compare subgroups, explore these associations and demonstrate an explainable dual-marker assessment framework.
 
-### Data protection
-The source records are coded, but remain patient-level health data. Keep the repository private and obtain institutional authorization and ethics approval before public release or external sharing.
-""")
+## 3. Research problem and knowledge gap
 
-st.markdown("---")
-st.caption("LIPO-DIAB · Research and teaching prototype · Not intended for diagnosis, treatment selection or individual future-event prediction.")
+- The distribution of Lp(a) in patients with and without T2D deserves further clinical evaluation.
+- The coexistence of elevated Lp(a), diabetes and established cardiovascular comorbidities may represent an important clinical pattern.
+- Clinical datasets can be difficult to interpret without structured comparison and visualization.
+- There is a need for transparent, explainable research tools that connect clinical variables with descriptive analysis.
+
+The project addresses these questions through retrospective data analysis and a proposed rule-based research algorithm.
+
+## 4. Research question
+
+How are Lp(a) concentrations distributed among patients with and without T2D, and how do recorded cardiovascular complications differ across Lp(a) categories in this hospitalized cohort?
+
+## 5. Aim
+
+To investigate Lp(a) levels in patients with and without T2D and explore their association with recorded cardiovascular comorbidities using retrospective clinical data and a structured analytical framework.
+
+## 6. Specific objectives
+
+1. Describe the distribution of Lp(a) concentrations in the study cohort.
+2. Compare Lp(a) levels between patients with and without T2D.
+3. Categorize Lp(a) concentrations into predefined research groups.
+4. Examine the distribution of hypertension, CKD, CAD, stroke/TIA and heart failure.
+5. Compare clinical characteristics across selected patient subgroups.
+6. Develop an explainable dual-marker algorithm using T2D status and Lp(a) categories.
+7. Develop a digital platform for patient-level review, cohort comparison and visualization.
+8. Propose a clinician-supervised pathway for structured cardiovascular risk-factor review.
+
+## 7. Study design
+
+**Study type:** Retrospective observational, cross-sectional clinical study.
+
+**Study approach:** Quantitative descriptive and exploratory comparative analysis.
+
+**Study population:** Hospitalized patients represented in the available clinical dataset, originating from cardiology, nephrology and neurology clinical settings.
+
+**Study sample:** 74 patient records with recorded Lp(a) measurements and clinical information.
+
+The project analyzes existing clinical records. It does not involve prospective patient recruitment or an intervention as part of the current retrospective dataset.
+
+## 8. Clinical dataset and authenticity
+
+The project uses **real patient-level clinical data**, organized into coded/de-identified records for research analysis.
+
+The current embedded dataset contains:
+
+- 74 clinical patient records.
+- 19 patients with recorded Type 2 Diabetes Mellitus.
+- 55 patients without recorded Type 2 Diabetes Mellitus.
+
+These are clinical records, not artificially generated or simulated demonstration cases.
+
+The available variables include:
+
+- Age
+- Sex
+- Lipoprotein(a) concentration
+- Type 2 Diabetes Mellitus status
+- Hypertension
+- Chronic kidney disease
+- Advanced CKD status
+- Coronary artery disease
+- Stroke / transient ischemic attack
+- Heart failure
+- Cancer
+
+The original dataset is retained separately from newly registered cases within the application.
+
+**Data integrity:** The platform is designed to preserve the recorded source values. Missing or unrecorded clinical information must not automatically be interpreted as a confirmed absence of disease.
+
+## 9. Methodology
+
+The research process is organized into the following stages:
+
+**Stage 1 — Clinical data collection**
+
+Existing patient records containing Lp(a) measurements and relevant clinical information are assembled into a structured research dataset.
+
+**Stage 2 — Data organization**
+
+Records are coded and organized using consistent variable names and formats. Clinical characteristics and disease-status variables are structured for analysis.
+
+**Stage 3 — Variable identification**
+
+The principal study variables are identified:
+
+- Main biomarker: Lp(a), measured in mg/dL.
+- Main clinical grouping variable: T2D status.
+- Additional clinical variables: hypertension, CKD, CAD, stroke/TIA and heart failure.
+
+**Stage 4 — Lp(a) categorization**
+
+For the current research framework, Lp(a) is divided into three categories:
+
+- <30 mg/dL — Lower study category.
+- 30–50 mg/dL — Intermediate study category.
+- >50 mg/dL — Elevated study category.
+
+These are the predefined analytical categories used by this project and should not be interpreted as a complete assessment of an individual's cardiovascular risk.
+
+**Stage 5 — Descriptive statistical analysis**
+
+The platform calculates and displays:
+
+- Number of records.
+- Mean and median Lp(a).
+- Minimum and maximum values.
+- Frequency and percentage distributions.
+- Distribution of recorded clinical characteristics.
+
+**Stage 6 — Comparative analysis**
+
+Patients are compared according to:
+
+- T2D versus non-T2D status.
+- Lp(a) category.
+- Combined T2D and Lp(a) categories.
+- Selected cardiovascular and renal comorbidities.
+
+**Stage 7 — Visualization**
+
+Graphs and tables are generated to demonstrate the distribution of Lp(a), differences between selected groups and patterns of recorded clinical comorbidities.
+
+**Stage 8 — Algorithm development**
+
+The proposed LIPO-DIAB Dual-Marker Cardiovascular Flag is applied to combine T2D status and Lp(a) category into an explainable research output.
+
+**Stage 9 — Clinical interpretation**
+
+The algorithm output is reviewed alongside the available clinical history. It is not intended to replace comprehensive clinical assessment.
+
+**Stage 10 — Research interpretation**
+
+The findings are interpreted in the context of the study design, sample size, available variables and limitations.
+
+## 10. Statistical analysis
+
+The current platform uses descriptive and exploratory comparative methods.
+
+The principal analytical measures include:
+
+- Mean and median.
+- Minimum and maximum.
+- Absolute frequency.
+- Relative frequency and percentages.
+- Group-wise comparisons.
+- Graphical distribution analysis.
+
+Box plots, bar charts and clinical-feature comparison graphs are used to present the available data.
+
+The current analysis is exploratory. Statistical significance testing and adjusted multivariable modelling should only be reported when the corresponding analyses have actually been performed and their assumptions assessed.
+
+## 11. LIPO-DIAB algorithm
+
+The project proposes the **LIPO-DIAB Dual-Marker Cardiovascular Flag (LD-CVF)**.
+
+It combines two principal study markers:
+
+1. Type 2 Diabetes Mellitus status.
+2. Lipoprotein(a) concentration category.
+
+The framework produces an explainable marker-priority output and provides prompts for further clinical review.
+
+The algorithm is designed to demonstrate how two clinical markers can be organized into a transparent research assessment.
+
+It is a proposed, hypothesis-generating research framework. It is not a validated cardiovascular prediction score and does not calculate an individual's probability of future cardiovascular events.
+
+## 12. Digital research platform
+
+The LIPO-DIAB website was developed using Python and Streamlit.
+
+Its principal modules include:
+
+- **Overview:** General study dashboard and summary.
+- **Research Dataset:** Structured access to the embedded research records.
+- **LIPO-DIAB Algorithm:** Rule-based dual-marker assessment.
+- **Cohort Comparisons:** Individual case comparisons, subgroup analysis and graphical outputs.
+- **Doctor Portal:** Anonymized case review and documentation of clinician-supervised assessments.
+- **LIPO-CARE:** Proposed clinical review, education and follow-up pathway.
+- **Register New Case:** Entry of additional coded research records.
+- **About & Methods:** Research protocol, methodology and project information.
+
+The platform serves as a research and educational tool for organizing and exploring clinical information.
+
+## 13. Proposed clinical application — LIPO-CARE
+
+LIPO-CARE stands for:
+
+**Lipoprotein(a)-Informed Cardiovascular Assessment, Review and Education.**
+
+It is a proposed clinical follow-up framework intended to connect the research findings with structured clinical review.
+
+Its proposed components include:
+
+1. Verification of Lp(a), diabetes status and existing comorbidities.
+2. Comprehensive cardiovascular and renal risk-factor assessment.
+3. Review of blood pressure, glycemic status and lipid profile where available.
+4. Clinician-led interpretation of the patient's overall clinical profile.
+5. Patient education and shared decision-making.
+6. Documentation and appropriate follow-up planning.
+
+LIPO-CARE is a proposed framework, not a validated treatment guideline or an automated treatment recommendation system.
+
+## 14. Expected research contribution
+
+The project aims to contribute:
+
+- A structured analysis of Lp(a) in patients with and without T2D.
+- A clearer understanding of recorded clinical comorbidity patterns in the study cohort.
+- An explainable dual-marker research algorithm.
+- A digital platform for interactive clinical dataset exploration.
+- A proposed pathway connecting research observations with clinician-supervised assessment.
+
+## 15. Limitations
+
+- The current sample consists of 74 patient records.
+- The T2D subgroup contains 19 patients.
+- The dataset represents a hospitalized clinical population and may not reflect the general population.
+- The retrospective cross-sectional design cannot establish causality or temporal relationships.
+- HbA1c, BMI, waist circumference, smoking status, lipid measurements and detailed kidney parameters are not consistently available.
+- Potential confounding factors cannot be robustly adjusted using the currently available variables.
+- The current algorithm has not undergone independent clinical validation.
+- The platform does not generate validated individual future-event probabilities.
+
+## 16. Future directions
+
+Further development may include:
+
+- Expansion of the dataset following appropriate institutional authorization.
+- Prospective clinical data collection.
+- Inclusion of HbA1c, lipid profile, blood pressure and renal function parameters.
+- More detailed statistical analysis and adjustment for confounding factors.
+- External validation of the proposed algorithm.
+- Evaluation of the proposed LIPO-CARE pathway in an appropriate clinical setting.
+- Development of a secure, institutionally approved clinical research platform.
+
+## 17. Ethics, confidentiality and data protection
+
+The project uses coded/de-identified patient-level clinical information.
+
+Patient confidentiality must be maintained. Direct identifiers must not be entered into the public-facing research application.
+
+Access, storage, analysis and any external sharing of clinical data must comply with applicable institutional policies, ethics committee requirements and data-protection regulations.
+
+The presence of de-identified data does not itself establish ethics approval or permission for public release. The repository should remain private unless the appropriate institutional authorization permits otherwise.
+
+## 18. Researcher
+
+**SHAH PEERZADA FURQAN AHMAD**
+
+Student, 3rd Course
+
+Asfendiyarov Kazakh National Medical University
+
+E-mail: shahfurqan008@gmail.com
+
+Instagram: _furqan_1
+
+## 19. Supervisor
+
+**Kulman Nyssanbayeva, MD, PhD**
+
+E-mail: nysanbayeva.k@kaznmu.kz
+
+    """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    st.markdown("""
+    <div style="text-align:center; padding:18px 8px;">
+        <h3 style="margin-bottom:6px;">LIPO-DIAB</h3>
+        <p style="margin:0;">
+        Research and teaching prototype · Clinical data analysis ·
+        Explainable research framework
+        </p>
+        <p style="font-size:12px; opacity:0.7; margin-top:10px;">
+        Not intended for diagnosis, treatment selection or individual
+        future-event prediction.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
