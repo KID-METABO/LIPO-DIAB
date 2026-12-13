@@ -1068,7 +1068,7 @@ with st.sidebar:
     st.markdown("---")
     page = st.radio("NAVIGATION", [
         "Overview", "Research Dataset", "LIPO-DIAB Algorithm",
-        "Cohort Comparisons", "Doctor&#39;s Portal", "LIPO-CARE", "Register New Case", "About & Methods"
+        "Cohort Comparisons", "Doctor Portal", "LIPO-CARE", "Register New Case", "About & Methods"
     ], label_visibility="collapsed")
     st.markdown("---")
     st.caption("RETROSPECTIVE PILOT STUDY")
@@ -1519,7 +1519,7 @@ elif page == "Cohort Comparisons":
         "chance of a future cardiovascular event. Small subgroups should be interpreted cautiously."
     )
 
-elif page == "Doctor's Portal":
+elif page == "Doctor Portal":
     st.markdown('<div class="hero"><div class="eyebrow">CLINICIAN REVIEW WORKSPACE</div><h1>Doctor&#39;s Portal</h1><p>Review anonymized cases, inspect the LIPO-DIAB output and document a clinician-supervised assessment.</p></div>', unsafe_allow_html=True)
     st.warning("Research prototype only. This portal does not authenticate clinicians or replace the medical record. Never enter patient names, hospital numbers or other identifiers.")
     registry = df.copy()
