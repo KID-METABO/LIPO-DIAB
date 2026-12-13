@@ -1068,8 +1068,16 @@ with st.sidebar:
     st.markdown("---")
     page = st.radio("NAVIGATION", [
         "Overview", "Research Dataset", "LIPO-DIAB Algorithm",
-        "Cohort Comparisons", "Doctor&#39;s Portal", "LIPO-CARE", "Register New Case", "About & Methods"
-    ], label_visibility="collapsed")
+        page = st.radio("NAVIGATION", [
+    "Overview",
+    "Research Dataset",
+    "LIPO-DIAB Algorithm",
+    "Cohort Comparisons",
+    "Doctor's Portal",
+    "LIPO-CARE",
+    "Register New Case",
+    "About & Methods"
+], label_visibility="collapsed")
     st.markdown("---")
     st.caption("RETROSPECTIVE PILOT STUDY")
     st.caption("74 embedded source records")
@@ -1511,31 +1519,191 @@ elif page == "Cohort Comparisons":
         st.plotly_chart(fig, use_container_width=True)
         st.dataframe(outcome_table.round(1), hide_index=True, use_container_width=True)
     else:
-        st.warning("No records match the selected filters.")
+    
+elif page == "Doctor's Portal":
 
-    st.info(
-        "Interpretation: these comparisons describe recorded diagnoses in a selected hospitalized cohort. "
-        "They do not establish that Lp(a) or diabetes caused a complication, and they do not estimate an individual's "
-        "chance of a future cardiovascular event. Small subgroups should be interpreted cautiously."
+    st.markdown("""
+    <div class="hero">
+        <div class="eyebrow">CLINICIAN REVIEW WORKSPACE</div>
+        <h1>Doctor's Portal</h1>
+        <p>Structured review of anonymized patient records and LIPO-DIAB research outputs.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.warning(
+        "Research prototype only. This portal does not authenticate clinicians "
+        "or replace an electronic medical record. Use anonymized records only."
     )
 
-elif page == "Doctor's Portal":
-    st.markdown('<div class="hero"><div class="eyebrow">CLINICIAN REVIEW WORKSPACE</div><h1>Doctor&#39;s Portal</h1><p>Review anonymized cases, inspect the LIPO-DIAB output and document a clinician-supervised assessment.</p></div>', unsafe_allow_html=True)
-    st.warning("Research prototype only. This portal does not authenticate clinicians or replace the medical record. Never enter patient names, hospital numbers or other identifiers.")
+    # PATIENT SELECTION
+    st.markdown("## 1. Select patient record")
+
     registry = df.copy()
-    chosen = st.selectbox("Select anonymized case", registry.case_id.astype(str).tolist(), key="doctor_case_v6")
-    patient = registry[registry.case_id.astype(str) == chosen].iloc[0]
-    a,b = st.columns(2)
-    with a:
-        st.subheader("Patient snapshot")
-        st.metric("Age", int(patient.age)); st.metric("Lp(a)", f"{patient.lpa_mg_dl:.1f} mg/dL")
-        st.write("**Sex:**", patient.sex); st.write("**T2D:**", "Recorded" if patient.t2d else "Not recorded")
-        st.write("**Lp(a) category:**", patient.lpa_group)
-    with b:
-        st.subheader("Recorded history")
-        history = {"Hypertension":patient.hypertension,"CKD":patient.ckd,"CAD":patient.cad,"Stroke/TIA":patient.stroke_tia,"Heart failure":patient.heart_failure}
-        st.dataframe(pd.DataFrame([{"Clinical feature":k,"Recorded":bool(v)} for k,v in history.items()]), use_container_width=True, hide_index=True)
-    if st.button("Generate LIPO-DIAB interpretation", type="primary", key="doctor_run_v6"):
+
+    chosen = st.selectbox(
+        "Select anonymized case",
+        registry.case_id.astype(str).tolist(),
+        key="doctor_case_v7"
+    )
+
+    patient = registry[
+        registry.case_id.astype(str) == chosen
+    ].iloc[0]
+
+    # PATIENT SNAPSHOT
+    st.markdown("## 2. Patient clinical overview")
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric("Age", f"{int(patient.age)} years")
+    c2.metric("Lp(a)", f"{patient.lpa_mg_dl:.1f} mg/dL")
+    c3.metric("Diabetes", "Present" if patient.t2d else "Not recorded")
+    c4.metric("Lp(a) category", str(patient.lpa_group))
+
+    st.write("**Sex:**", patient.sex)
+
+    # CLINICAL HISTORY
+    st.markdown("## 3. Recorded clinical history")
+
+    history = {
+        "Hypertension": patient.hypertension,
+        "Chronic kidney disease": patient.ckd,
+        "Coronary artery disease": patient.cad,
+        "Stroke / TIA": patient.stroke_tia,
+        "Heart failure": patient.heart_failure
+    }
+
+    history_df = pd.DataFrame([
+        {
+            "Clinical feature": name,
+            "Recorded status": "Present" if bool(value) else "Not recorded"
+        }
+        for name, value in history.items()
+    ])
+
+    st.dataframe(
+        history_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # ALGORITHM
+    st.markdown("## 4. LIPO-DIAB algorithm assessment")
+
+    if st.button(
+        "Generate LIPO-DIAB interpretation",
+        type="primary",
+        key="doctor_run_v7"
+    ):
+
+        result = ld_cvf_algorithm(
+            float(patient.lpa_mg_dl),
+            bool(patient.t2d),
+            bool(patient.cvd_complication)
+        )
+
+        st.session_state.doctor_reviews[chosen] = {
+            "algorithm_title": result[0],
+            "rule": result[1],
+            "prompts": result[2]
+        }
+
+    if chosen in st.session_state.doctor_reviews:
+
+        review = st.session_state.doctor_reviews[chosen]
+
+        st.markdown("### Algorithm result")
+
+        st.subheader(
+            review.get("algorithm_title", "Not yet assessed")
+        )
+
+        st.write("**Identified rule:**", review.get("rule", ""))
+
+        st.markdown("### Interpretation")
+
+        for item in review.get("prompts", []):
+            st.write("•", item)
+
+    else:
+        st.info("Generate the algorithm interpretation to view the result.")
+
+    # CLINICIAN REVIEW
+    st.divider()
+
+    st.markdown("## 5. Clinician assessment")
+
+    note = st.text_area(
+        "Clinical assessment notes (de-identified only)",
+        key=f"doctor_note_{chosen}_v7",
+        height=130,
+        placeholder="Document relevant observations, clinical concerns and review recommendations..."
+    )
+
+    status = st.selectbox(
+        "Review status",
+        [
+            "Not reviewed",
+            "Reviewed — follow-up planned",
+            "Reviewed — no further action documented"
+        ],
+        key=f"doctor_status_{chosen}_v7"
+    )
+
+    reviewer_role = st.selectbox(
+        "Reviewer role",
+        [
+            "Medical student — supervised",
+            "Resident / trainee",
+            "Consultant / supervising clinician",
+            "Research reviewer"
+        ],
+        key=f"doctor_role_{chosen}_v7"
+    )
+
+    # SAVE REVIEW
+    if st.button(
+        "Save clinician review",
+        type="primary",
+        key="doctor_save_v7"
+    ):
+
+        st.session_state.doctor_reviews[chosen] = {
+            **st.session_state.doctor_reviews.get(chosen, {}),
+            "case_id": chosen,
+            "note": note,
+            "status": status,
+            "reviewer_role": reviewer_role,
+            "review_date": str(date.today())
+        }
+
+        st.success("Review saved in the current session.")
+
+    # SAVED REVIEW
+    if chosen in st.session_state.doctor_reviews:
+
+        st.divider()
+
+        st.markdown("## 6. Saved review")
+
+        saved_review = st.session_state.doctor_reviews[chosen]
+
+        st.json(saved_review)
+
+        st.download_button(
+            "Download doctor review (JSON)",
+            pd.Series(saved_review).to_json(indent=2).encode(),
+            f"{chosen}_doctor_review.json",
+            "application/json",
+            key=f"doctor_download_{chosen}"
+        )
+
+    st.info(
+        "Clinical safeguard: algorithm outputs are exploratory research flags, "
+        "not validated predictions of future diabetes or cardiovascular events. "
+        "All clinical decisions require appropriate clinician assessment."
+    )
+
         result = ld_cvf_algorithm(float(patient.lpa_mg_dl), bool(patient.t2d), bool(patient.cvd_complication))
         st.session_state.doctor_reviews[chosen] = {"algorithm_title":result[0],"rule":result[1],"prompts":result[2]}
     if chosen in st.session_state.doctor_reviews:
